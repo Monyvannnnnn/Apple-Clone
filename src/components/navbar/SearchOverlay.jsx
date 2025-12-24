@@ -25,7 +25,7 @@ const SearchOverlay = ({ isOpen, onClose }) => {
   return (
     <div
       ref={overlayRef}
-      className={`fixed left-0 top-0 w-full  z-40 bg-[#f5f5f8] mt-9
+      className={`fixed left-0 top-11 w-full bg-[#f5f5f7] z-40 overflow-hidden
         transition-[opacity,transform,height] duration-300 ease-in-out
         ${
           isOpen
@@ -33,7 +33,7 @@ const SearchOverlay = ({ isOpen, onClose }) => {
             : "opacity-0 -translate-y-2 pointer-events-none"
         }
       `}
-      style={{ height: isOpen ? "50vh" : "0px" }} // Full height for testing
+      style={{ height: isOpen ? 'calc(100vh - 44px)' : '0px' }} // Full height minus navbar height
     >
       <div className="max-w-4xl mx-auto py-8 px-4">
         <div className="relative">
