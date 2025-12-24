@@ -33,7 +33,7 @@ const SearchOverlay = ({ isOpen, onClose }) => {
             : "opacity-0 -translate-y-2 pointer-events-none"
         }
       `}
-      style={{ height: isOpen ? 'calc(100vh - 44px)' : '0px' }} // Full height minus navbar height
+      style={{ height: isOpen ? 'calc(55vh - 44px)' : '0px' }} // Full height minus navbar height
     >
       <div className="max-w-4xl mx-auto py-8 px-4">
         <div className="relative">
