@@ -8,6 +8,7 @@ import { IoSearch } from "react-icons/io5";
 import { navLinks } from "./data";
 import MegaMenu from "./MegaMenu";
 import SearchOverlay from "./SearchOverlay";
+import BagDropdown from "./BagDropdown";
 
 export default function Navbar() {
   const [activeMenu, setActiveMenu] = useState(null);
@@ -16,6 +17,7 @@ export default function Navbar() {
   const timerRef = useRef(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isBagOpen, setIsBagOpen] = useState(false);
 
   useEffect(() => {
     if (activeMenu && contentRef.current) {
@@ -27,12 +29,13 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.key === "Escape" && isSearchOpen) {
+      if (event.key === "Escape") {
         setIsSearchOpen(false);
+        setIsBagOpen(false); // Close Bag dropdown on ESC
       }
     };
 
-    if (isSearchOpen || isMobileMenuOpen) {
+    if (isSearchOpen || isMobileMenuOpen || isBagOpen) {
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
     } else {
@@ -44,13 +47,14 @@ export default function Navbar() {
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "unset";
     };
-  }, [isSearchOpen, isMobileMenuOpen]);
+  }, [isSearchOpen, isMobileMenuOpen, isBagOpen]);
 
   const handleMouseEnter = (menuData) => {
-    if (isSearchOpen) return; // Do nothing if search is open
+    if (isSearchOpen || isBagOpen) return; // Do nothing if search or bag is open
     clearTimeout(timerRef.current);
     setActiveMenu(menuData);
     setIsSearchOpen(false); // Close search if mega menu is opened
+    setIsBagOpen(false); // Close bag if mega menu is opened
   };
 
   const handleMouseLeave = () => {
@@ -102,9 +106,17 @@ export default function Navbar() {
               onClick={() => {
                 setIsSearchOpen(!isSearchOpen);
                 setActiveMenu(null); // Close mega menu if search is opened
+                setIsBagOpen(false); // Close bag if search is opened
               }}
             />
-            <RxLockClosed className="text-[18px] text-[#808081] hover:text-black cursor-pointer" />
+            <RxLockClosed
+              className="text-[18px] text-[#808081] hover:text-black cursor-pointer"
+              onClick={() => {
+                setIsBagOpen(!isBagOpen);
+                setActiveMenu(null); // Close mega menu if bag is opened
+                setIsSearchOpen(false); // Close search if bag is opened
+              }}
+            />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="  bg-gray-100 transition-transform duration-150 active:scale-95  lg:flex items-center flex"
@@ -120,7 +132,7 @@ export default function Navbar() {
       </nav>
 
       {/* Blurred Overlay for Mega Menu */}
-      {activeMenu && !isSearchOpen && (
+      {activeMenu && !isSearchOpen && !isBagOpen && (
         <div
           className="fixed inset-0 z-30 bg-black/20 backdrop-blur-lg transition-opacity duration-200 lg:hidden shadow-lg"
           onClick={handleMouseLeave} // Close on clicking outside
@@ -172,6 +184,9 @@ export default function Navbar() {
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
       />
+
+      {/* Bag Dropdown */}
+      <BagDropdown isOpen={isBagOpen} onClose={() => setIsBagOpen(false)} />
     </>
   );
 }
