@@ -15,55 +15,6 @@ export default function Navbar() {
   const [menuHeight, setMenuHeight] = useState(0);
   const contentRef = useRef(null);
   const timerRef = useRef(null);
-
-  useEffect(() => {
-    if (activeMenu && contentRef.current) {
-      setMenuHeight(contentRef.current.offsetHeight);
-    } else {
-      setMenuHeight(0);
-    }
-  }, [activeMenu]); // Re-measure when activeMenu changes
-
-  useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape" && isSearchOpen) {
-        setIsSearchOpen(false);
-      }
-    };
-
-    if (isSearchOpen || isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "unset";
-      window.removeEventListener("keydown", handleKeyDown);
-    }
-
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "unset";
-    };
-  }, [isSearchOpen, isMobileMenuOpen]);
-
-  const handleMouseEnter = (menuData) => {
-    if (isSearchOpen) return; // Do nothing if search is open
-    clearTimeout(timerRef.current);
-    setActiveMenu(menuData);
-    setIsSearchOpen(false); // Close search if mega menu is opened
-  };
-
-  const handleMouseLeave = () => {
-    if (isSearchOpen) return; // Do nothing if search is open
-    timerRef.current = setTimeout(() => {
-      setActiveMenu(null);
-    }, 150); // 150ms delay as per requirements
-  };
-
-  const handleMegaMenuEnter = () => {
-    clearTimeout(timerRef.current);
-  };
-
-  // Simplified mobile menu state, not fully implemented to meet the desktop mega menu focus
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
