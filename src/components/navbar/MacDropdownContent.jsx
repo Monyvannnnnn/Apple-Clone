@@ -19,7 +19,7 @@ const MacDropdownContent = () => {
   ];
 
   return (
-    <div className="grid grid-cols-3 gap-12">
+    <div className="grid grid-cols-3 gap-12 ">
       {sections.map((section) => (
         <div key={section.title} className="flex flex-col space-y-2">
           <h3 className="text-xs font-semibold text-gray-500 uppercase">{section.title}</h3>
