@@ -8,6 +8,7 @@ import { IoSearch } from "react-icons/io5";
 
 import { navLinks } from "./data";
 import MegaMenu from "./MegaMenu";
+import SearchOverlay from "./SearchOverlay";
 
 export default function Navbar() {
   const [activeMenu, setActiveMenu] = useState(null);
@@ -23,12 +24,36 @@ export default function Navbar() {
     }
   }, [activeMenu]); // Re-measure when activeMenu changes
 
-  const handleMouseEnter = (menuData) => { // Now accepts menuData object directly
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape" && isSearchOpen) {
+        setIsSearchOpen(false);
+      }
+    };
+
+    if (isSearchOpen || isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", handleKeyDown);
+    } else {
+      document.body.style.overflow = "unset";
+      window.removeEventListener("keydown", handleKeyDown);
+    }
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "unset";
+    };
+  }, [isSearchOpen, isMobileMenuOpen]);
+
+  const handleMouseEnter = (menuData) => {
+    if (isSearchOpen) return; // Do nothing if search is open
     clearTimeout(timerRef.current);
     setActiveMenu(menuData);
+    setIsSearchOpen(false); // Close search if mega menu is opened
   };
 
   const handleMouseLeave = () => {
+    if (isSearchOpen) return; // Do nothing if search is open
     timerRef.current = setTimeout(() => {
       setActiveMenu(null);
     }, 150); // 150ms delay as per requirements
@@ -40,6 +65,7 @@ export default function Navbar() {
 
   // Simplified mobile menu state, not fully implemented to meet the desktop mega menu focus
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (
     <>
@@ -74,7 +100,13 @@ export default function Navbar() {
 
           {/* Right Icons */}
           <div className=" lg:flex items-center space-x-2 flex">
-            <IoSearch className="text-[18px] text-[#808081] hover:text-black cursor-pointer" />
+            <IoSearch
+              className="text-[18px] text-[#808081] hover:text-black cursor-pointer"
+              onClick={() => {
+                setIsSearchOpen(!isSearchOpen);
+                setActiveMenu(null); // Close mega menu if search is opened
+              }}
+            />
             <RxLockClosed className="text-[18px] text-[#808081] hover:text-black cursor-pointer" />
           </div>
 
@@ -139,6 +171,9 @@ export default function Navbar() {
           ))}
         </nav>
       </div>
+
+      {/* Search Overlay */}
+      <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </>
   );
 }
