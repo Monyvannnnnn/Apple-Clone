@@ -6,7 +6,7 @@ const BagDropdown = ({ isOpen, onClose }) => {
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+      if (dropdownRef.current && event.target === dropdownRef.current) {
         onClose();
       }
     };
@@ -25,15 +25,14 @@ const BagDropdown = ({ isOpen, onClose }) => {
   return (
     <div
       ref={dropdownRef}
-      className={`fixed top-11 right-0 w-80 bg-white z-40 shadow-xl border-t border-gray-200
+      className={`fixed top-11 left-0 w-full bg-white backdrop-blur-sm z-40
         transition-[opacity,transform] duration-300 ease-in-out transform
         ${isOpen
           ? "opacity-100 translate-y-0 pointer-events-auto"
           : "opacity-0 -translate-y-2 pointer-events-none"
         }
       `}
-      // Adjust left position to align with bag icon, or use right-0 as default
-      // style={{ right: 'auto', left: 'calc(50% + 200px)' }} // Example for specific alignment
+      style={{ height: isOpen ? 'calc(100vh - 44px)' : '0px' }} // Temporary full height for testing
     >
       <div className="p-4">
         <h2 className="text-xl font-semibold text-gray-800 mb-2">Your Bag is empty.</h2>
