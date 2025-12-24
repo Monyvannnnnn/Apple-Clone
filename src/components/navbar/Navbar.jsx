@@ -5,7 +5,6 @@ import { IoMdClose } from "react-icons/io";
 import { FaApple } from "react-icons/fa";
 import { IoSearch } from "react-icons/io5";
 
-
 import { navLinks } from "./data";
 import MegaMenu from "./MegaMenu";
 import SearchOverlay from "./SearchOverlay";
@@ -18,31 +17,75 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
+  useEffect(() => {
+    if (activeMenu && contentRef.current) {
+      setMenuHeight(contentRef.current.offsetHeight);
+    } else {
+      setMenuHeight(0);
+    }
+  }, [activeMenu]); // Re-measure when activeMenu changes
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape" && isSearchOpen) {
+        setIsSearchOpen(false);
+      }
+    };
+
+    if (isSearchOpen || isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", handleKeyDown);
+    } else {
+      document.body.style.overflow = "unset";
+      window.removeEventListener("keydown", handleKeyDown);
+    }
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "unset";
+    };
+  }, [isSearchOpen, isMobileMenuOpen]);
+
+  const handleMouseEnter = (menuData) => {
+    if (isSearchOpen) return; // Do nothing if search is open
+    clearTimeout(timerRef.current);
+    setActiveMenu(menuData);
+    setIsSearchOpen(false); // Close search if mega menu is opened
+  };
+
+  const handleMouseLeave = () => {
+    if (isSearchOpen) return; // Do nothing if search is open
+    timerRef.current = setTimeout(() => {
+      setActiveMenu(null);
+    }, 150); // 150ms delay as per requirements
+  };
+
+  const handleMegaMenuEnter = () => {
+    clearTimeout(timerRef.current);
+  };
+
   return (
     <>
       {/* Top Navbar */}
-      <nav
-        className="fixed top-0 z-50 w-full bg-[#f5f5f8] backdrop-blur"
-      >
-        <div className="mx-auto flex h-11 items-center justify-center gap-10 px-4 max-w-7xl">
+      <nav className="fixed top-0 z-50 w-full bg-[#f5f5f8] backdrop-blur">
+        <div className="mx-auto flex h-11 items-center  justify-between md:gap-10 px-4 md:max-w-7xl max-w-xl">
           {/* Apple Logo */}
           <a href="#" className="text-black">
-            <FaApple className="text-lg text-[#2d2d2e] hover:text-black cursor-pointer" />
+            <FaApple className="text-lg text-[#2d2d2e]  hover:text-black cursor-pointer" />
           </a>
 
           {/* Desktop Menu */}
-          <ul className="hidden lg:flex  text-[12px] text-[#2d2d2e]">
+          <ul className="hidden lg:flex text-[12px] text-[#2d2d2e]">
             {navLinks.map((link) => (
               <li
                 key={link.id}
-                onMouseEnter={() => link.megaMenu && handleMouseEnter(link.megaMenu)}
+                onMouseEnter={() =>
+                  link.megaMenu && handleMouseEnter(link.megaMenu)
+                }
                 onMouseLeave={handleMouseLeave} // MouseLeave on li will also trigger nav's mouseleave
                 className="px-4 py-2 rounded-sm hover:text-black cursor-pointer"
               >
-                <a
-                  href={link.url}
-                  className="text-black"
-                >
+                <a href={link.url} className="text-black">
                   {link.title}
                 </a>
               </li>
@@ -50,7 +93,10 @@ export default function Navbar() {
           </ul>
 
           {/* Right Icons */}
-          <div className=" lg:flex items-center space-x-2 flex">
+          <div className=""></div>
+
+          {/* Mobile Menu Button */}
+          <div className="space-x-4 flex">
             <IoSearch
               className="text-[18px] text-[#808081] hover:text-black cursor-pointer"
               onClick={() => {
@@ -59,26 +105,24 @@ export default function Navbar() {
               }}
             />
             <RxLockClosed className="text-[18px] text-[#808081] hover:text-black cursor-pointer" />
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="  bg-gray-100 transition-transform duration-150 active:scale-95  lg:flex items-center flex"
+            >
+              {isMobileMenuOpen ? (
+                <IoMdClose className="text-xl" />
+              ) : (
+                <TbMenu className="text-xl, lg:hidden" />
+              )}
+            </button>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden px-4 py-2 bg-gray-100 transition-transform duration-150 active:scale-95 "
-          >
-            {isMobileMenuOpen ? (
-              <IoMdClose className="text-xl " />
-            ) : (
-              <TbMenu className="text-xl" />
-            )}
-          </button>
         </div>
       </nav>
 
       {/* Blurred Overlay for Mega Menu */}
-      {activeMenu && (
+      {activeMenu && !isSearchOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/20 backdrop-blur-sm transition-opacity duration-200 lg:hidden"
+          className="fixed inset-0 z-30 bg-black/20 backdrop-blur-lg transition-opacity duration-200 lg:hidden shadow-lg"
           onClick={handleMouseLeave} // Close on clicking outside
         ></div>
       )}
@@ -86,7 +130,7 @@ export default function Navbar() {
       {/* Desktop Mega Menu Container */}
       <div
         className={`fixed left-0 top-11 w-full  bg-[#f5f5f8]  z-40 overflow-hidden hidden lg:block
-          transition-[opacity,transform,height] duration-300 ease-in-out
+          transition-[opacity,transform,height,backdrop-blur-lg] duration-300 ease-in-out
           ${
             activeMenu !== null
               ? "opacity-100 translate-y-0 pointer-events-auto"
@@ -97,7 +141,7 @@ export default function Navbar() {
         onMouseEnter={handleMegaMenuEnter}
         onMouseLeave={handleMouseLeave}
       >
-        <div ref={contentRef} className="max-w-7xl mx-auto">
+        <div ref={contentRef} className="max-w-7xl lg:max-w-425 mx-auto">
           {activeMenu && <MegaMenu menuData={activeMenu} />}
         </div>
       </div>
@@ -124,7 +168,10 @@ export default function Navbar() {
       </div>
 
       {/* Search Overlay */}
-      <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      <SearchOverlay
+        isOpen={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
+      />
     </>
   );
 }
