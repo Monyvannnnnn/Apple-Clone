@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { TbMenu } from "react-icons/tb";
 import { BsBag } from "react-icons/bs";
 import { IoMdClose } from "react-icons/io";
-import { RxLockClosed } from "react-icons/rx";
+import { IoIosArrowForward } from "react-icons/io";
 import { FaApple } from "react-icons/fa";
 import { IoSearch } from "react-icons/io5";
 
@@ -215,7 +215,7 @@ export default function Navbar() {
 
       {/* Mobile Fullscreen Menu (simplified placeholder) */}
       <div
-        className={`fixed top-11 left-0 w-full bg-white z-50
+        className={`fixed top-11 left-0 w-full bg-[#f5f5f8]
         transition-[opacity,max-height] duration-200 ease-out overflow-hidden
         ${
           isMobileMenuOpen
@@ -226,7 +226,10 @@ export default function Navbar() {
         <div className="flex justify-end p-4">{/* Close button removed */}</div>
         <nav className="px-6 space-y-6 text-[18px] font-medium overflow-y-auto h-full font-sans">
           {navLinks.map((item) => (
-            <div key={item.id} className="border-b py-4">
+            <div
+              key={item.id}
+              className="group py-4 flex items-center justify-between cursor-pointer"
+            >
               <a
                 href={item.url}
                 className="text-black"
@@ -234,6 +237,8 @@ export default function Navbar() {
               >
                 {item.title}
               </a>
+
+              <IoIosArrowForward className="opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
           ))}
         </nav>
