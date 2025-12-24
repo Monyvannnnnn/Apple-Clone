@@ -73,18 +73,18 @@ export default function Navbar() {
           </ul>
 
           {/* Right Icons */}
-          <div className="hidden lg:flex items-center space-x-2">
+          <div className=" lg:flex items-center space-x-2 flex">
             <IoSearch className="text-[18px] text-[#808081] hover:text-black cursor-pointer" />
             <RxLockClosed className="text-[18px] text-[#808081] hover:text-black cursor-pointer" />
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            onClick={() => console.log('Mobile menu toggle')} // Placeholder for mobile menu logic
-            className="lg:hidden px-4 py-2 bg-gray-100 transition-transform duration-150 active:scale-95"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="lg:hidden px-4 py-2 bg-gray-100 transition-transform duration-150 active:scale-95 "
           >
-            {false ? ( // Simplified mobile menu logic
-              <IoMdClose className="text-xl" />
+            {isMobileMenuOpen ? (
+              <IoMdClose className="text-xl " />
             ) : (
               <TbMenu className="text-xl" />
             )}
@@ -95,15 +95,15 @@ export default function Navbar() {
       {/* Blurred Overlay for Mega Menu */}
       {activeMenu && (
         <div
-          className="fixed inset-0 z-30 bg-black/20 backdrop-blur-sm transition-opacity duration-200"
+          className="fixed inset-0 z-30 bg-black/20 backdrop-blur-sm transition-opacity duration-200 lg:hidden"
           onClick={handleMouseLeave} // Close on clicking outside
         ></div>
       )}
 
       {/* Desktop Mega Menu Container */}
       <div
-        className={`fixed left-0 top-11 w-full bg-[#f5f5f8] z-40 overflow-hidden
-          transition-[opacity,transform,height] duration-200 ease-in-out
+        className={`fixed left-0 top-11 w-full  bg-[#f5f5f8]  z-40 overflow-hidden hidden lg:block
+          transition-[opacity,transform,height] duration-300 ease-in-out
           ${
             activeMenu !== null
               ? "opacity-100 translate-y-0 pointer-events-auto"
@@ -121,7 +121,7 @@ export default function Navbar() {
 
       {/* Mobile Fullscreen Menu (simplified placeholder) */}
       <div
-        className={`fixed inset-0 bg-white z-50 transition-transform duration-300 overflow-y-auto
+        className={`fixed inset-0 bg-white z-50 transition-transform duration-300 overflow-y-auto lg:hidden
         ${isMobileMenuOpen ? "translate-y-0" : "-translate-y-full"}`}
       >
         <div className="flex justify-end p-4">
@@ -132,7 +132,9 @@ export default function Navbar() {
         <nav className="px-6 space-y-6 text-[18px] font-medium">
           {navLinks.map((item) => (
             <div key={item.id} className="border-b pb-3">
-              {item.title}
+              <a href={item.url} className="text-black">
+                {item.title}
+              </a>
             </div>
           ))}
         </nav>
