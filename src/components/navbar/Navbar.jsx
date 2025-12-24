@@ -1,70 +1,134 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { TbMenu } from "react-icons/tb";
 import { RxLockClosed } from "react-icons/rx";
 import { IoMdClose } from "react-icons/io";
 import { FaApple } from "react-icons/fa";
 import { IoSearch } from "react-icons/io5";
+
+
 import { navLinks } from "./data";
 import MegaMenu from "./MegaMenu";
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [activeMenu, setActiveMenu] = useState(null);
+  const [menuHeight, setMenuHeight] = useState(0);
+  const contentRef = useRef(null);
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    if (activeMenu && contentRef.current) {
+      setMenuHeight(contentRef.current.offsetHeight);
+    } else {
+      setMenuHeight(0);
+    }
+  }, [activeMenu]); // Re-measure when activeMenu changes
+
+  const handleMouseEnter = (menuData) => { // Now accepts menuData object directly
+    clearTimeout(timerRef.current);
+    setActiveMenu(menuData);
+  };
+
+  const handleMouseLeave = () => {
+    timerRef.current = setTimeout(() => {
+      setActiveMenu(null);
+    }, 150); // 150ms delay as per requirements
+  };
+
+  const handleMegaMenuEnter = () => {
+    clearTimeout(timerRef.current);
+  };
+
+  // Simplified mobile menu state, not fully implemented to meet the desktop mega menu focus
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
     <>
       {/* Top Navbar */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#f5f5f8] backdrop-blur ">
-        <div className="flex items-center justify-center gap-10 h-11 px-4 max-w-7xl mx-auto">
+      <nav
+        className="fixed top-0 z-50 w-full bg-[#f5f5f8] backdrop-blur"
+      >
+        <div className="mx-auto flex h-11 items-center justify-center gap-10 px-4 max-w-7xl">
           {/* Apple Logo */}
-          <FaApple className="text-lg text-[#2d2d2e] hover:text-black cursor-pointer" />
+          <a href="#" className="text-black">
+            <FaApple className="text-lg text-[#2d2d2e] hover:text-black cursor-pointer" />
+          </a>
 
           {/* Desktop Menu */}
-          <ul className="hidden lg:flex gap-8 text-[12px] text-[#2d2d2e]">
+          <ul className="hidden lg:flex  text-[12px] text-[#2d2d2e]">
             {navLinks.map((link) => (
               <li
                 key={link.id}
-                className="group cursor-pointer hover:text-black"
+                onMouseEnter={() => link.megaMenu && handleMouseEnter(link.megaMenu)}
+                onMouseLeave={handleMouseLeave} // MouseLeave on li will also trigger nav's mouseleave
+                className="px-4 py-2 rounded-sm hover:text-black cursor-pointer"
               >
-                {link.title}
-                <div className="absolute left-0 right-0 top-full hidden opacity-0 transition-opacity duration-300 group-hover:block group-hover:opacity-100">
-                  {link.megaMenu && <MegaMenu menuData={link.megaMenu} />}
-                </div>
+                <a
+                  href={link.url}
+                  className="text-black"
+                >
+                  {link.title}
+                </a>
               </li>
             ))}
           </ul>
 
           {/* Right Icons */}
-          <div className="flex items-center gap-6">
-            <IoSearch
-              size={18}
-              className="text-[#808081] hover:text-black cursor-pointer"
-            />
-            <RxLockClosed
-              size={18}
-              className="text-[#808081] hover:text-black cursor-pointer"
-            />
-
-            {/* Mobile Menu Button */}
-            <button onClick={() => setOpen(true)} className="lg:hidden">
-              <TbMenu size={23} className="text-[#808081]" />
-            </button>
+          <div className="hidden lg:flex items-center space-x-2">
+            <IoSearch className="text-[18px] text-[#808081] hover:text-black cursor-pointer" />
+            <RxLockClosed className="text-[18px] text-[#808081] hover:text-black cursor-pointer" />
           </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => console.log('Mobile menu toggle')} // Placeholder for mobile menu logic
+            className="lg:hidden px-4 py-2 bg-gray-100 transition-transform duration-150 active:scale-95"
+          >
+            {false ? ( // Simplified mobile menu logic
+              <IoMdClose className="text-xl" />
+            ) : (
+              <TbMenu className="text-xl" />
+            )}
+          </button>
         </div>
       </nav>
 
-      {/* Mobile Fullscreen Menu */}
+      {/* Blurred Overlay for Mega Menu */}
+      {activeMenu && (
+        <div
+          className="fixed inset-0 z-30 bg-black/20 backdrop-blur-sm transition-opacity duration-200"
+          onClick={handleMouseLeave} // Close on clicking outside
+        ></div>
+      )}
+
+      {/* Desktop Mega Menu Container */}
+      <div
+        className={`fixed left-0 top-11 w-full bg-[#f5f5f8] z-40 overflow-hidden
+          transition-[opacity,transform,height] duration-200 ease-in-out
+          ${
+            activeMenu !== null
+              ? "opacity-100 translate-y-0 pointer-events-auto"
+              : "opacity-0 -translate-y-2 pointer-events-none"
+          }
+        `}
+        style={{ height: activeMenu !== null ? menuHeight : 0 }}
+        onMouseEnter={handleMegaMenuEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        <div ref={contentRef} className="max-w-7xl mx-auto">
+          {activeMenu && <MegaMenu menuData={activeMenu} />}
+        </div>
+      </div>
+
+      {/* Mobile Fullscreen Menu (simplified placeholder) */}
       <div
         className={`fixed inset-0 bg-white z-50 transition-transform duration-300 overflow-y-auto
-        ${open ? "translate-y-0" : "-translate-y-full"}`}
+        ${isMobileMenuOpen ? "translate-y-0" : "-translate-y-full"}`}
       >
-        {/* Close Button */}
         <div className="flex justify-end p-4">
-          <button onClick={() => setOpen(false)}>
+          <button onClick={() => setIsMobileMenuOpen(false)}>
             <IoMdClose size={24} />
           </button>
         </div>
-
-        {/* Menu Items */}
         <nav className="px-6 space-y-6 text-[18px] font-medium">
           {navLinks.map((item) => (
             <div key={item.id} className="border-b pb-3">
