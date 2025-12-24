@@ -1,6 +1,17 @@
 export default function MegaMenu({ menuData }) {
+  if (menuData.component) {
+    const Component = menuData.component;
+    return (
+      <div className="w-screen bg-[#f5f5f8]">
+        <div className="max-w-7xl mx-auto px-10 py-10">
+          <Component />
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="w-screen bg-[#f5f5f8] ">
+    <div className="w-screen  bg-[#f5f5f8] ">
       <div className="max-w-7xl mx-auto px-10 py-10 grid grid-cols-3 gap-20">
         {menuData.map(([title, big, items]) => (
           <div key={title}>
