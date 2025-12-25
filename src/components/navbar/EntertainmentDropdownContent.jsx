@@ -27,7 +27,7 @@ const EntertainmentDropdownContent = () => {
             typeof link === "string" ? (
               <a key={link} href="#" className="text-sm hover:underline">{link}</a>
             ) : (
-              <a key={link.label} href="#" className={`hover:text-blue-600 ${link.large ? "text-2xl font-bold" : "text-sm"}`}>{link.label}</a>
+              <a key={link.label} href="#" className={`hover:text-gray-500 ${link.large ? "hover:text-black transition-all duration-300" : "text-sm"}`}>{link.label}</a>
             )
           )}
         </div>

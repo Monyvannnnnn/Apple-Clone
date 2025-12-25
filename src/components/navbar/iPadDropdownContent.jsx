@@ -1,13 +1,13 @@
 const iPadDropdownContent = () => {
   const sections = [
     { title: "Explore iPad", links: [
-        { label: "Explore All iPad", large: false },
+        { label: "Explore All iPad", large: true },
         { label: "iPad Pro", large: true },
         { label: "iPad Air", large: true },
         { label: "iPad", large: true },
         { label: "iPad mini", large: true },
-        { label: "Apple Pencil", large: false },
-        { label: "Keyboards", large: false },
+        { label: "Apple Pencil", large: true },
+        { label: "Keyboards", large: true },
       ], footerLinks: ["Compare iPad"] },
     { title: "Shop iPad", links: [
         { label: "Shop iPad", large: false },
@@ -36,11 +36,11 @@ const iPadDropdownContent = () => {
             typeof link === "string" ? (
               <a key={link} href="#" className="text-sm hover:underline">{link}</a>
             ) : (
-              <a key={link.label} href="#" className={`hover:text-blue-600 ${link.large ? "text-2xl font-bold" : "text-sm"}`}>{link.label}</a>
+              <a key={link.label} href="#" className={`hover:text-black transition-all duration-300 ${link.large ? "text-2xl font-semibold text-gray-800" : "text-sm"}`}>{link.label}</a>
             )
           )}
           {section.footerLinks && section.footerLinks.map((link, index) => (
-            <a key={index} href="#" className="text-sm text-blue-600 hover:underline mt-4">
+            <a key={index} href="#" className="text-sm text-gray-500 hover:underline mt-4">
               {link}
             </a>
           ))}

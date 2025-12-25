@@ -33,11 +33,11 @@ const SupportDropdownContent = () => {
             typeof link === "string" ? (
               <a key={link} href="#" className="text-sm hover:underline">{link}</a>
             ) : (
-              <a key={link.label} href="#" className={`hover:text-blue-600 ${link.large ? "text-2xl font-bold" : "text-sm"}`}>{link.label}</a>
+              <a key={link.label} href="#" className={`hover:text-gray-500 ${link.large ? "text-2xl font-semibold" : "text-sm"}`}>{link.label}</a>
             )
           )}
           {section.footerLinks && section.footerLinks.map((link, index) => (
-            <a key={index} href="#" className="text-sm text-blue-600 hover:underline mt-4">
+            <a key={index} href="#" className="text-sm text-gray-500 hover:underline mt-4">
               {link}
             </a>
           ))}

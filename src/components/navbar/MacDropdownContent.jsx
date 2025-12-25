@@ -6,6 +6,11 @@ const MacDropdownContent = () => {
         { label: "MacBook Air", large: true },
         { label: "MacBook Pro", large: true },
         { label: "iMac", large: true },
+        { label: "Mac mini", large: true },
+        { label: "Mac Studio", large: true },
+        { label: "Mac Pro", large: true },
+        { label: "Displays", large: true },
+        { label: "Compare iPad", large: false },
       ],
     },
     {
@@ -27,7 +32,7 @@ const MacDropdownContent = () => {
             typeof link === "string" ? (
               <a key={link} href="#" className="text-sm hover:underline">{link}</a>
             ) : (
-              <a key={link.label} href="#" className={`hover:text-blue-600 ${link.large ? "text-2xl font-bold" : "text-sm"}`}>{link.label}</a>
+              <a key={link.label} href="#" className={`hover:text-black transition-all duration-300${link.large ? "text-2xl font-semibold" : "text-sm"}`}>{link.label}</a>
             )
           )}
         </div>

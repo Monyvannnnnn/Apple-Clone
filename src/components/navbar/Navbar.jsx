@@ -90,6 +90,22 @@ export default function Navbar() {
     clearTimeout(timerRef.current);
   };
 
+  const handleResize = () => {
+    if (window.innerWidth > 768) {
+      setIsMobileMenuOpen(false);
+      setIsSearchOpen(false); // Also close search overlay on resize
+    }
+  };
+
+  useEffect(() => {
+    handleResize(); // Call on mount to set initial state correctly
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []); // Empty dependency array means it runs once on mount and once on unmount
+
+
   return (
     <>
       {/* Top Navbar */}
@@ -109,7 +125,7 @@ export default function Navbar() {
             </button>
           </div>
         ) : (
-          <div className="mx-auto flex h-11 items-center  md:justify-center justify-between md:gap-10 px-4 md:max-w-300 max-w-xl">
+          <div className="mx-auto flex h-10 items-center  md:justify-center justify-between md:gap-10 px-4 md:max-w-300 max-w-xl">
             {/* Apple Logo */}
             <a href="#" className="text-black">
               <FaApple className="text-lg text-[#2d2d2e]  hover:text-black cursor-pointer" />
@@ -166,8 +182,8 @@ export default function Navbar() {
                 className="text-[18px] text-[#808081] hover:text-black cursor-pointer"
                 onClick={() => {
                   setIsBagOpen(!isBagOpen);
-                  setActiveMenu(null); // Close mega menu if bag is opened
-                  setIsSearchOpen(false); // Close search if bag is opened
+                  setActiveMenu(null); 
+                  setIsSearchOpen(false); 
                 }}
               />
               <button
@@ -196,8 +212,8 @@ export default function Navbar() {
 
       {/* Desktop Mega Menu Container */}
       <div
-        className={`fixed left-0 top-11 w-full  bg-[#f5f5f8]  z-40 overflow-hidden hidden lg:block
-          transition-[opacity,transform,height,backdrop-blur-lg] duration-300 ease-in-out
+        className={`fixed left-0 top-10 w-full  bg-[#f5f5f8]  z-40 overflow-hidden hidden lg:block
+          transition-[opacity,transform,height,backdrop-blur-lg] duration-300 
           ${
             activeMenu !== null
               ? "opacity-100 translate-y-0 pointer-events-auto"
@@ -224,7 +240,7 @@ export default function Navbar() {
         }`}
       >
         <div className="flex justify-end p-4">{/* Close button removed */}</div>
-        <nav className="px-6 space-y-6 text-[18px] font-medium overflow-y-auto h-full font-sans">
+        <nav className="px-6  text-[26px] mb-4 font-medium overflow-y-auto h-full font-sans">
           {navLinks.map((item) => (
             <div
               key={item.id}
