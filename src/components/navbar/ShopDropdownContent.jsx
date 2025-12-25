@@ -1,14 +1,14 @@
 const ShopDropdownContent = () => {
   const sections = [
     { title: "Shop", links: [
-        { label: "Shop Gifts", large: false },
-        { label: "Mac", large: false },
-        { label: "iPad", large: false },
-        { label: "iPhone", large: false },
-        { label: "Apple Watch", large: false },
-        { label: "Apple Vision Pro", large: false },
-        { label: "AirPods", large: false },
-        { label: "Accessories", large: false }
+        { label: "Shop Gifts", large: true, },
+        { label: "Mac", large: true },
+        { label: "iPad", large: true },
+        { label: "iPhone", large: true },
+        { label: "Apple Watch", large: true },
+        { label: "Apple Vision Pro", large: true },
+        { label: "AirPods", large: true },
+        { label: "Accessories", large: true }
       ] },
     { title: "Quick Links", links: [
         { label: "Find a Store", large: false },
@@ -35,7 +35,7 @@ const ShopDropdownContent = () => {
             typeof link === "string" ? (
               <a key={link} href="#" className="text-sm hover:underline">{link}</a>
             ) : (
-              <a key={link.label} href="#" className={`hover:text-blue-600 ${link.large ? "text-2xl font-bold" : "text-sm"}`}>{link.label}</a>
+              <a key={link.label} href="#" className={`hover:text-gray-500${link.large ? "text-2xl font-semibold" : "text-sm"}`}>{link.label}</a>
             )
           )}
         </div>
