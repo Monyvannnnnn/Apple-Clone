@@ -109,7 +109,7 @@ export default function Navbar() {
   return (
     <>
       {/* Top Navbar */}
-      <nav className="fixed top-0 z-50 w-full bg-[#f5f5f8] backdrop-blur ">
+      <nav className="fixed top-0 z-50 w-full bg-white backdrop-blur ">
         {isMobileMenuOpen ? (
           <div className="mx-auto flex h-11 items-center justify-end px-4 max-w-7xl">
             <button
@@ -212,7 +212,7 @@ export default function Navbar() {
 
       {/* Desktop Mega Menu Container */}
       <div
-        className={`fixed left-0 top-10 w-full  bg-[#f5f5f8]  z-40 overflow-hidden hidden lg:block
+        className={`fixed left-0 top-10 w-full  bg-white z-40 overflow-hidden hidden lg:block
           transition-[opacity,transform,height,backdrop-blur-lg] duration-300 
           ${
             activeMenu !== null
