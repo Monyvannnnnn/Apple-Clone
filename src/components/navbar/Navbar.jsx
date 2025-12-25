@@ -202,11 +202,28 @@ export default function Navbar() {
         )}
       </nav>
 
-      {/* Blurred Overlay for Mega Menu */}
-      {activeMenu && !isSearchOpen && !isBagOpen && (
+      {/* Blurred Overlay for Mega Menu, Mobile Menu, Search, and Bag (small screens) */}
+      {(activeMenu || isMobileMenuOpen || isSearchOpen || isBagOpen) && (
         <div
           className="fixed inset-0 z-30 bg-black/20 backdrop-blur-lg transition-opacity duration-200 lg:hidden shadow-lg"
-          onClick={handleMouseLeave} // Close on clicking outside
+          onClick={() => {
+            handleMouseLeave(); // For mega menu
+            if (isMobileMenuOpen) setIsMobileMenuOpen(false); // For mobile menu
+            if (isSearchOpen) setIsSearchOpen(false); // For search
+            if (isBagOpen) setIsBagOpen(false); // For bag
+          }}
+        ></div>
+      )}
+
+      {/* Blurred Overlay for Desktop Mega Menu, Search, and Bag (large screens) */}
+      {(activeMenu || isSearchOpen || isBagOpen) && (
+        <div
+          className="fixed inset-0 z-30 bg-black/20 backdrop-blur-lg transition-opacity duration-200 hidden lg:block"
+          onClick={() => {
+            handleMouseLeave(); // For mega menu
+            if (isSearchOpen) setIsSearchOpen(false); // For search
+            if (isBagOpen) setIsBagOpen(false); // For bag
+          }}
         ></div>
       )}
 
@@ -231,7 +248,7 @@ export default function Navbar() {
 
       {/* Mobile Fullscreen Menu (simplified placeholder) */}
       <div
-        className={`fixed top-11 left-0 w-full bg-[#f5f5f8]
+        className={`fixed top-11 left-0 w-full bg-white z-50
         transition-[opacity,max-height] duration-200 ease-out overflow-hidden
         ${
           isMobileMenuOpen

@@ -25,7 +25,7 @@ const SearchOverlay = ({ isOpen, onClose }) => {
   return (
     <div
       ref={overlayRef}
-      className={`fixed left-0 top-11 w-full bg-[#f5f5f7] z-40 overflow-hidden
+      className={`fixed left-0 top-10 w-full bg-white z-40 overflow-hidden
         transition-[opacity,transform,height] duration-300 ease-in-out
         ${
           isOpen

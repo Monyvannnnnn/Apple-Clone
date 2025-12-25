@@ -20,7 +20,9 @@ export default function AppleGrid() {
         <div className="relative z-10 flex flex-col items-center text-center pt-14 text-black">
           <h2 className="text-4xl font-semibold">Apple Gift Card</h2>
 
-          <p className="mt-2 text-lg">Now supercharged by the M3 chip.</p>
+          <p className="mt-2 text-lg">
+            Let them spend the holiday however they like
+          </p>
 
           <div className="flex gap-4 mt-4">
             <button className="bg-[#0071e3] px-5 py-2 rounded-full text-white text-sm font-medium">
@@ -71,7 +73,7 @@ export default function AppleGrid() {
             <img src={watch} alt="" />
           </h2>
 
-          <p className="mt-2 text-lg">Now supercharged by the M3 chip.</p>
+          <p className="mt-2 text-lg">The ulitimate to watch your health.</p>
 
           <div className="flex gap-4 mt-4">
             <button className="bg-[#0071e3] px-5 py-2 rounded-full text-white text-sm font-medium">
@@ -94,7 +96,9 @@ export default function AppleGrid() {
         <div className="relative z-10 flex flex-col items-center text-center pt-14 text-black">
           <h2 className="text-4xl font-semibold">iPad</h2>
 
-          <p className="mt-2 text-lg">Now supercharged by the M3 chip.</p>
+          <p className="mt-2 text-lg">
+            Now with speed of the A16 chip and double the starting storage.
+          </p>
 
           <div className="flex gap-4 mt-4">
             <button className="bg-[#0071e3] px-5 py-2 rounded-full text-white text-sm font-medium">
@@ -119,7 +123,9 @@ export default function AppleGrid() {
             <img src={trandin} alt="" />
           </h2>
 
-          <p className="mt-2 text-lg">Now supercharged by the M3 chip.</p>
+          <span className=" text-md">Get uo to $180-$670</span>
+          <span className="text-md">in credit when you trade in </span>
+          <span className=" text-md">iPhone 13 or higher</span>
 
           <div className="flex gap-4 mt-4">
             <button className="bg-[#0071e3] px-5 py-2 rounded-full text-white text-sm font-medium">
@@ -144,7 +150,8 @@ export default function AppleGrid() {
             <img src={applecard} alt="" />
           </h2>
 
-          <p className="mt-2 text-lg">Now supercharged by the M3 chip.</p>
+          <p className=" text-lg">Get up to 3% Daily Cash back</p>
+          <p className=" text-lg">with every purchase</p>
 
           <div className="flex gap-4 mt-4">
             <button className="bg-[#0071e3] px-5 py-2 rounded-full text-white text-sm font-medium">
