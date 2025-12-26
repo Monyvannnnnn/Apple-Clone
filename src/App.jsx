@@ -4,15 +4,17 @@ import Herosection from "./components/herosection/Herosection";
 import IphoneSection from "./components/herosection/IphoneSection";
 import Airpods from "./components/herosection/Airpods";
 import AppleGrid from "./components/herosection/AppleGrid";
+import Slide from "./components/slide/Slide";
 
 export default function App() {
   return (
     <div className="w-full h-screen scroll-smooth">
       <Navbar />
       <Herosection />
-      <IphoneSection/>
-      <Airpods/>
-      <AppleGrid/>
+      <IphoneSection />
+      <Airpods />
+      <AppleGrid />
+<Slide/>
     </div>
   );
 }
