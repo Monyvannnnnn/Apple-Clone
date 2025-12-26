@@ -28,12 +28,16 @@ export default function Herosection() {
         playsInline
         className="absolute top-0  left-0 h-160  object-cover "
       ></video>
-      <div className="relative z-10 flex flex-col items-center justify-center mt-15 text-black text-center p-4">
-        <h1 className="text-3xl md:text-5xl font-semibold text-center">
+      <div className="relative z-10 flex flex-col items-center justify-center mt-15 text-black text-center p-4 ">
+        <h1 className="  text-3xl md:block font-semibold text-center hidden">
           Wrapping up this special season.{" "}
-          <p className="text-2xl mt-4">
+          <p className="text-2xl">
             There's still time to make their holidayone of a kind
           </p>
+        </h1>
+        <h1 className="text-xl md:text-5xl  font-semibold text-center lg:hidden md:hidden">
+          Wrapping up
+          <p className="text-sm"> this special season. </p>
         </h1>
 
         <button className="bg-[#0071e3] p-2 rounded-full text-white mt-2 px-4">

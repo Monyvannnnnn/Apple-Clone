@@ -63,14 +63,14 @@ export default function AppleGrid() {
       </div>
 
       {/* Apple Watch */}
-      <div className="relative h-145 overflow-hidden">
+      <div className="relative h-140 overflow-hidden">
         <img
           src={iwatch}
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover "
         />
         <div className="relative z-10 flex flex-col items-center text-center pt-14 text-black">
-          <h2 className="text-4xl font-semibold">
-            <img src={watch} alt="" />
+          <h2 className="text-4xl font-semibold ">
+            <img src={watch} alt="" className="h-12" />
           </h2>
 
           <p className="mt-2 text-lg">The ulitimate to watch your health.</p>
@@ -96,7 +96,7 @@ export default function AppleGrid() {
         <div className="relative z-10 flex flex-col items-center text-center pt-14 text-black">
           <h2 className="text-4xl font-semibold">iPad</h2>
 
-          <p className="mt-2 text-lg">
+          <p className="mt-2 md:text-lg">
             Now with speed of the A16 chip and double the starting storage.
           </p>
 

@@ -109,7 +109,7 @@ export default function Navbar() {
   return (
     <>
       {/* Top Navbar */}
-      <nav className="fixed top-0 z-50 w-full bg-white backdrop-blur ">
+      <nav className="fixed top-0 z-50 w-full bg-white/70 backdrop-blur-lg ">
         {isMobileMenuOpen ? (
           <div className="mx-auto flex h-11 items-center justify-end px-4 max-w-7xl">
             <button
@@ -128,7 +128,8 @@ export default function Navbar() {
           <div className="mx-auto flex h-10 items-center  md:justify-center justify-between md:gap-10 px-4 md:max-w-300 max-w-xl">
             {/* Apple Logo */}
             <a href="#" className="text-black">
-              <FaApple className="text-lg text-[#2d2d2e]  hover:text-black cursor-pointer" />
+              <FaApple className="text-lg text-[#2d2d2e]  hover:text-black cursor-pointer md:mr-130 lg:hidden" />
+              <FaApple className="text-lg text-[#2d2d2e]  hover:text-black cursor-pointer md:hidden hidden lg:block" />
             </a>
 
             {/* Desktop Menu */}
@@ -169,7 +170,7 @@ export default function Navbar() {
               />
             </div>
             {/* Right Icons (Mobile) and Mobile Menu Button */}
-            <div className="lg:hidden space-x-4 flex">
+            <div className="lg:hidden space-x-4  flex">
               <IoSearch
                 className="text-[18px] text-[#808081] hover:text-black cursor-pointer"
                 onClick={() => {

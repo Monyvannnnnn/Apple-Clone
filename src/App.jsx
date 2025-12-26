@@ -5,6 +5,8 @@ import IphoneSection from "./components/herosection/IphoneSection";
 import Airpods from "./components/herosection/Airpods";
 import AppleGrid from "./components/herosection/AppleGrid";
 import Slide from "./components/slide/Slide";
+import SubSlide from "./components/slide/SubSlide";
+import VideoSlide from "./components/slide/VideoSlide";
 
 export default function App() {
   return (
@@ -14,7 +16,9 @@ export default function App() {
       <IphoneSection />
       <Airpods />
       <AppleGrid />
-<Slide/>
+      <Slide />
+      <SubSlide />
+      <VideoSlide/>
     </div>
   );
 }
