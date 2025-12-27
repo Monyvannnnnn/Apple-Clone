@@ -3,10 +3,12 @@ export default function MegaMenu({ menuData }) {
     const Component = menuData.component;
     return (
       <div className="w-screen  bg-white">
-        <div className="max-w-7xl  text-start 
-    mx-auto 
+        <div
+          className="max-w-7xl  text-start 
+    mx-auto md:ml-75
     px-4 sm:px-7 lg:px-10 
-    py-6 sm:py-8 lg:py-10">
+    py-6 sm:py-8 lg:py-10"
+        >
           <Component />
         </div>
       </div>
