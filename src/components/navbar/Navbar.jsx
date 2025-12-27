@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { TbMenu } from "react-icons/tb";
 import { BsBag } from "react-icons/bs";
 import { IoMdClose } from "react-icons/io";
