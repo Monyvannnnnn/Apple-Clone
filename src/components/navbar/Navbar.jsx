@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { TbMenu } from "react-icons/tb";
 import { BsBag } from "react-icons/bs";
 import { IoMdClose } from "react-icons/io";
@@ -109,7 +110,7 @@ export default function Navbar() {
   return (
     <>
       {/* Top Navbar */}
-      <nav className="fixed top-0 z-50 w-full bg-[#f5f5f8] backdrop-blur ">
+      <nav className="fixed top-0 z-50 w-full bg-white/70 backdrop-blur-lg ">
         {isMobileMenuOpen ? (
           <div className="mx-auto flex h-11 items-center justify-end px-4 max-w-7xl">
             <button
@@ -128,7 +129,8 @@ export default function Navbar() {
           <div className="mx-auto flex h-10 items-center  md:justify-center justify-between md:gap-10 px-4 md:max-w-300 max-w-xl">
             {/* Apple Logo */}
             <a href="#" className="text-black">
-              <FaApple className="text-lg text-[#2d2d2e]  hover:text-black cursor-pointer" />
+              <FaApple className="text-lg text-[#2d2d2e]  hover:text-black cursor-pointer md:mr-130 lg:hidden" />
+              <FaApple className="text-lg text-[#2d2d2e]  hover:text-black cursor-pointer md:hidden hidden lg:block" />
             </a>
 
             {/* Desktop Menu */}
@@ -169,7 +171,7 @@ export default function Navbar() {
               />
             </div>
             {/* Right Icons (Mobile) and Mobile Menu Button */}
-            <div className="lg:hidden space-x-4 flex">
+            <div className="lg:hidden space-x-4  flex">
               <IoSearch
                 className="text-[18px] text-[#808081] hover:text-black cursor-pointer"
                 onClick={() => {
@@ -202,17 +204,34 @@ export default function Navbar() {
         )}
       </nav>
 
-      {/* Blurred Overlay for Mega Menu */}
-      {activeMenu && !isSearchOpen && !isBagOpen && (
+      {/* Blurred Overlay for Mega Menu, Mobile Menu, Search, and Bag (small screens) */}
+      {(activeMenu || isMobileMenuOpen || isSearchOpen || isBagOpen) && (
         <div
           className="fixed inset-0 z-30 bg-black/20 backdrop-blur-lg transition-opacity duration-200 lg:hidden shadow-lg"
-          onClick={handleMouseLeave} // Close on clicking outside
+          onClick={() => {
+            handleMouseLeave(); // For mega menu
+            if (isMobileMenuOpen) setIsMobileMenuOpen(false); // For mobile menu
+            if (isSearchOpen) setIsSearchOpen(false); // For search
+            if (isBagOpen) setIsBagOpen(false); // For bag
+          }}
+        ></div>
+      )}
+
+      {/* Blurred Overlay for Desktop Mega Menu, Search, and Bag (large screens) */}
+      {(activeMenu || isSearchOpen || isBagOpen) && (
+        <div
+          className="fixed inset-0 z-30 bg-black/20 backdrop-blur-lg transition-opacity duration-200 hidden lg:block"
+          onClick={() => {
+            handleMouseLeave(); // For mega menu
+            if (isSearchOpen) setIsSearchOpen(false); // For search
+            if (isBagOpen) setIsBagOpen(false); // For bag
+          }}
         ></div>
       )}
 
       {/* Desktop Mega Menu Container */}
       <div
-        className={`fixed left-0 top-10 w-full  bg-[#f5f5f8]  z-40 overflow-hidden hidden lg:block
+        className={`fixed left-0 top-10 w-full  bg-white z-40 overflow-hidden hidden lg:block
           transition-[opacity,transform,height,backdrop-blur-lg] duration-300 
           ${
             activeMenu !== null
@@ -231,7 +250,7 @@ export default function Navbar() {
 
       {/* Mobile Fullscreen Menu (simplified placeholder) */}
       <div
-        className={`fixed top-11 left-0 w-full bg-[#f5f5f8]
+        className={`fixed top-11 left-0 w-full bg-white z-50
         transition-[opacity,max-height] duration-200 ease-out overflow-hidden
         ${
           isMobileMenuOpen

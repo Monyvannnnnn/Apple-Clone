@@ -1,6 +1,9 @@
 import React, { useRef, useEffect } from "react";
 import { BsBag } from "react-icons/bs"; // Example icon
-
+import { FaCube } from "react-icons/fa";
+import { CiBookmark } from "react-icons/ci";
+import { MdOutlineAccountTree } from "react-icons/md";
+import { RiAccountCircleFill } from "react-icons/ri";
 const BagDropdown = ({ isOpen, onClose }) => {
   const dropdownRef = useRef(null);
 
@@ -25,7 +28,7 @@ const BagDropdown = ({ isOpen, onClose }) => {
   return (
     <div
       ref={dropdownRef}
-      className={`fixed top-11 left-1/2 -translate-x-1/2 w-full h-40 bg-[#f5f5f8]  backdrop-blur-sm z-40 overflow-hidden
+      className={`fixed top-10 left-1/2 -translate-x-1/2 w-full h-40 bg-white  backdrop-blur-sm z-40 overflow-hidden
         transition-[opacity,transform,height] duration-300 ease-in-out transform
         ${
           isOpen
@@ -36,7 +39,7 @@ const BagDropdown = ({ isOpen, onClose }) => {
       style={{ height: isOpen ? "calc(50vh - 44px)" : "0px" }}
     >
       <div className="p-4 lg:ml-85 mt-5">
-        <h2 className="text-xl font-semibold text-gray-800 mb-2">
+        <h2 className="text-xl font-semibold text-gray-800 mb-2 rounded-md transition-all duration-300">
           Your Bag is empty.
         </h2>
         <p className="text-sm text-gray-600 mb-4">
@@ -51,25 +54,28 @@ const BagDropdown = ({ isOpen, onClose }) => {
         </h3>
         <ul>
           <li className="flex items-center py-2 hover:bg-gray-50 cursor-pointer">
-            <BsBag className="text-gray-500 mr-2" />
-            <a href="#" className="text-gray-800 text-sm">
+            <FaCube className="text-gray-500 mr-2" />
+            <a href="#" className=" rounded-md transition-all duration-300">
               Orders
             </a>
           </li>
           <li className="flex items-center py-2 hover:bg-gray-50 cursor-pointer">
-            <BsBag className="text-gray-500 mr-2" /> {/* Placeholder icon */}
-            <a href="#" className="text-gray-800 text-sm">
+            <CiBookmark className="text-gray-500 mr-2" />{" "}
+            {/* Placeholder icon */}
+            <a href="#" className=" rounded-md transition-all duration-300">
               Your Saves
             </a>
           </li>
           <li className="flex items-center py-2 hover:bg-gray-50 cursor-pointer">
-            <BsBag className="text-gray-500 mr-2" /> {/* Placeholder icon */}
-            <a href="#" className="text-gray-800 text-sm">
+            <MdOutlineAccountTree className="text-gray-500 mr-2" />{" "}
+            {/* Placeholder icon */}
+            <a href="#" className=" rounded-md transition-all duration-300">
               Account
             </a>
           </li>
           <li className="flex items-center py-2 hover:bg-gray-50 cursor-pointer">
-            <BsBag className="text-gray-500 mr-2" /> {/* Placeholder icon */}
+            <RiAccountCircleFill className="text-gray-500 mr-2" />{" "}
+            {/* Placeholder icon */}
             <a href="#" className="text-[#0066CC] text-sm">
               Sign in
             </a>
